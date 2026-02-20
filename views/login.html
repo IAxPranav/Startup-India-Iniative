@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup India – Investor Match Portal</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Logo / Title -->
+    <div class="header">
+        <h1>Startup India Initiative</h1>
+        <p>Intelligent Investor–Startup Matchmaking Portal</p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+
+        <h2>Login</h2>
+
+        <form id="login-form">
+
+            <!-- Role Selection -->
+            <label>Select Role</label>
+            <select required>
+                <option value="">Choose Role</option>
+                <option>Startup Founder</option>
+                <option>Investor</option>
+        
+            </select>
+
+            <!-- Email -->
+            <label>User ID</label>
+            <input  id="username" type="User ID" placeholder="Enter your User ID" required>
+
+            <!-- Password -->
+            <label>Password</label>
+            <input id="password" type="password" placeholder="Enter password" required>
+
+            <div class="options">
+                <a href="forgot.html">Forgot Password?</a>
+            </div>
+
+            <button id="login" type="submit">Login</button>
+
+        </form>
+
+        <p class="signup">
+            Not Registered? <a href="#">Create Account</a>
+        </p>
+
+    </div>
+    <script src="login.js"></script>
+</div>
+
+</body>
+</html>

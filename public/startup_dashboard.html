@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startup India— Startup Dashboard</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="startupdashboard.css">
+</head>
+
+<body>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">Startup India</div>
+      <div class="logo-sub">Startup Platform</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Main</div>
+      <div class="nav-item active" onclick="showPage('dashboard', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+        Dashboard
+      </div>
+      <div class="nav-item" onclick="showPage('my-startups', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+        My Startups
+        <span class="badge">3</span>
+      </div>
+      <div class="nav-item" onclick="showPage('add-startup', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="16" />
+          <line x1="8" y1="12" x2="16" y2="12" />
+        </svg>
+        Add Startup
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Connections</div>
+      <div class="nav-item" onclick="showPage('investors', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        Matched Investors
+        <span class="badge" style="background:var(--accent)">8</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="hamburger" onclick="toggleSidebar()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+    <div class="topbar-title" id="pageTitle">Dashboard</div>
+    <div class="topbar-actions">
+      <div class="notif-btn" onclick="showPage('notifications', null)">
+        <div class="notif-dot"></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg>
+      </div>
+      <button class="btn btn-primary" onclick="showPage('add-startup', null)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        Add Startup
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ══ DASHBOARD PAGE ══ -->
+    <div class="page active" id="page-dashboard">
+
+      <!-- Profile Summary -->
+      <div class="profile-hero">
+        <div class="profile-avatar-lg" id="profileAvatar">AK</div>
+
+        <div class="profile-info">
+          <div class="profile-name" id="profileName"></div>
+          <div class="profile-tagline" id="profileTagline"></div>
+
+          <div class="profile-tags" id="profileTags"></div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat-box">
+            <div class="stat-val" id="startupCount">0</div>
+            <div class="stat-label">Startups</div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-val" id="fundingSeeking">$0</div>
+            <div class="stat-label">Seeking</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Startups Preview -->
+      <div style="margin-bottom: 28px;">
+        <div class="section-header">
+          <div class="section-title">My Startups</div>
+          <button class="btn btn-ghost" onclick="showPage('my-startups', null)"
+            style="font-size:12px; padding: 7px 14px;">View All</button>
+        </div>
+        <div class="grid-3">
+        <div id="startupsContainer"
+          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+          <p>Loading your startups...</p>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MY STARTUPS PAGE ══ -->
+    <div class="page" id="page-my-startups">
+      <div class="section-header" style="margin-bottom: 24px;">
+        <div>
+          <div style="font-family:'Syne',sans-serif; font-size:22px; font-weight:800;">My Startups</div>
+          <div style="font-size:13px; color:var(--gray-400); margin-top:4px;">Manage and track all your ventures</div>
+        </div>
+        <button class="btn btn-primary" onclick="showPage('add-startup', null)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Add New
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <div id="startupsContainer"
+          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+          <p>Loading your startups...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ADD STARTUP PAGE ══ -->
+    <div class="page" id="page-add-startup">
+      <div class="form-container">
+
+        <div class="form-header">
+          <div class="form-header-title">🚀 Add Your Startup</div>
+          <div class="form-header-sub">Fill in the details below to list your startup and start connecting with
+            investors</div>
+        </div>
+
+        <form id="createStartupbtn">
+
+          <!-- BASIC INFO -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <div class="section-icon">📋</div>
+              Basic Information
+            </div>
+            <div class="form-grid">
+              <div class="form-group form-full">
+                <label class="form-label">Startup Name <span>*</span></label>
+                <input id="startup_name" type="text" class="form-input" placeholder="e.g. PayFlow Technologies"
+                  required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sector / Industry <span>*</span></label>
+                <select id="sector" class="form-select" required>
+                  <option value="" disabled selected>Select sector</option>
+                  <option>FinTech</option>
+                  <option>HealthTech</option>
+                  <option>EdTech</option>
+                  <option>AgriTech</option>
+                  <option>CleanTech</option>
+                  <option>SaaS / B2B</option>
+                  <option>E-Commerce</option>
+                  <option>AI / ML</option>
+                  <option>DeepTech</option>
+                  <option>Logistics</option>
+                  <option>Gaming</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sub-sector</label>
+                <input id="sub_sector" type="text" class="form-input" placeholder="e.g. B2B Payments, Telemedicine">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Startup Stage <span>*</span></label>
+                <select id="stage" class="form-select" required>
+                  <option value="" disabled selected>Select stage</option>
+                  <option>Idea</option>
+                  <option>MVP</option>
+                  <option>Revenue</option>
+                  <option>Scaling</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Team Size <span>*</span></label>
+                <select id="team_size" class="form-select" required>
+                  <option value="" disabled selected>Select team size</option>
+                  <option>Solo founder</option>
+                  <option>2–5 members</option>
+                  <option>6–15 members</option>
+                  <option>16–50 members</option>
+                  <option>50+ members</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- FUNDING -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <div class="section-icon">💰</div>
+              Funding Details
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Funding Required <span>*</span></label>
+                <div class="input-prefix">
+                  <span class="prefix-label">₹</span>
+                  <input id="funding_required" type="text" placeholder="e.g. 50,00,000">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Equity Offered <span>*</span></label>
+                <div class="input-prefix">
+                  <input id="equity_offered" type="number" placeholder="e.g. 10" min="1" max="99">
+                  <span class="prefix-label">%</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Funding Round</label>
+                <select id="funding_round" class="form-select">
+                  <option value="" disabled selected>Select round</option>
+                  <option>Bootstrapped</option>
+                  <option>Pre-seed</option>
+                  <option>Seed</option>
+                  <option>Series A</option>
+                  <option>Series B</option>
+                  <option>Series C+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Previous Funding</label>
+                <div class="input-prefix">
+                  <span class="prefix-label">₹</span>
+                  <input id="previous_funding" type="text" placeholder="0 if none">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRACTION -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <div class="section-icon">📈</div>
+              Traction & Achievements
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Target Audience <span>*</span></label>
+                <input id="target_audience" type="text" class="form-input" placeholder="e.g. SMEs, B2B, Students 13–18">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Current Users / Customers</label>
+                <input id="current_users" type="text" class="form-input" placeholder="e.g. 5,000 MAU">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Monthly Revenue (MRR)</label>
+                <div class="input-prefix">
+                  <span class="prefix-label">₹</span>
+                  <input id="monthly_revenue" type="text" placeholder="0 if pre-revenue">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Revenue Model</label>
+                <select id="revenue_model" class="form-select">
+                  <option value="" disabled selected>Select model</option>
+                  <option>Subscription (SaaS)</option>
+                  <option>Transaction fee</option>
+                  <option>Marketplace</option>
+                  <option>Freemium</option>
+                  <option>Advertising</option>
+                  <option>Licensing</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group form-full">
+                <label class="form-label">Key Achievements</label>
+                <textarea id="achievements" class="form-textarea"
+                  placeholder="e.g. Selected for Y-Combinator W24, Won ₹10L at Startup Weekend, Partnered with HDFC Bank..."
+                  oninput="updateCharCount(this, 'ach-count', 300)"></textarea>
+                <div class="char-count"><span id="ach-count">0</span>/300</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROBLEM & SOLUTION -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <div class="section-icon">💡</div>
+              Problem & Solution
+            </div>
+            <div class="form-grid">
+              <div class="form-group form-full">
+                <label class="form-label">Problem Statement <span>*</span></label>
+                <textarea id="problem_statement" class="form-textarea"
+                  placeholder="Describe the core problem you are solving. Be specific about pain points, who faces them, and their scale..."
+                  required oninput="updateCharCount(this, 'prob-count', 400)" style="min-height:110px;"></textarea>
+                <div class="char-count"><span id="prob-count">0</span>/400</div>
+              </div>
+              <div class="form-group form-full">
+                <label class="form-label">Your Solution <span>*</span></label>
+                <textarea id="solution" class="form-textarea"
+                  placeholder="Explain how your product or service solves the above problem. Highlight key features and approach..."
+                  required oninput="updateCharCount(this, 'sol-count', 400)" style="min-height:110px;"></textarea>
+                <div class="char-count"><span id="sol-count">0</span>/400</div>
+              </div>
+              <div class="form-group form-full">
+                <label class="form-label">Unique Value Proposition <span>*</span></label>
+                <textarea id="unique_value" class="form-textarea"
+                  placeholder="What makes you different from existing solutions? Why will customers choose you over competitors?"
+                  required oninput="updateCharCount(this, 'uvp-count', 300)"></textarea>
+                <div class="char-count"><span id="uvp-count">0</span>/300</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MEDIA -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <div class="section-icon">🎬</div>
+              Pitch & Media
+            </div>
+            <div class="form-grid">
+              <div class="form-group form-full">
+                <label class="form-label">Pitch Video URL</label>
+                <div class="input-prefix">
+                  <span class="prefix-label">🔗</span>
+                  <input id="pitch_video_url" type="url" placeholder="https://youtube.com/watch?v=...">
+                </div>
+                <div style="font-size:11px; color:var(--gray-500); margin-top:5px;">YouTube, Vimeo, or Loom links
+                  accepted</div>
+              </div>
+              <div class="form-group form-full">
+                <label class="form-label">Upload Pitch Deck</label>
+                <div class="upload-zone" onclick="this.querySelector('input').click()">
+                  <input type="file" style="display:none;" accept=".pdf,.pptx">
+                  <div class="upload-icon">📄</div>
+                  <div class="upload-text"><strong>Click to upload</strong> or drag & drop your pitch deck</div>
+                  <div style="font-size:11px; color:var(--gray-500); margin-top:6px;">PDF or PPTX · Max 10MB</div>
+                </div>
+              </div>
+              <div class="form-group form-full">
+                <label class="form-label">Startup Website</label>
+                <div class="input-prefix">
+                  <span class="prefix-label">🌐</span>
+                  <input id="website" type="url" placeholder="https://yourstartup.com">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBMIT -->
+          <div class="form-submit">
+            <div class="form-submit-info">
+              <div style="font-size:13px; color:var(--blue-200); font-weight:500; margin-bottom:4px;">Ready to connect
+                with investors?</div>
+              <div>Your startup will be reviewed within 24–48 hours</div>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <button type="button" class="btn btn-ghost btn-lg">Save Draft</button>
+              <button type="submit" class="btn btn-primary btn-lg">
+                Submit Startup 🚀
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- ══ INVESTORS PAGE ══ -->
+    <div class="page" id="page-investors">
+      <div class="section-header" style="margin-bottom: 24px;">
+        <div>
+          <div style="font-family:'Syne',sans-serif; font-size:22px; font-weight:800;">Matched Investors</div>
+          <div style="font-size:13px; color:var(--gray-400); margin-top:4px;">AI-matched based on your startup profiles
+          </div>
+        </div>
+        <div
+          style="background:rgba(6,182,212,0.1); border:1px solid rgba(6,182,212,0.2); border-radius:10px; padding:8px 16px; font-size:13px; color:var(--accent);">
+          8 matches found</div>
+      </div>
+      <div class="grid-2">
+        <div class="investor-card">
+          <div class="investor-header">
+            <div class="investor-avatar" style="background:linear-gradient(135deg,#1e4d8c,#06b6d4);">RK</div>
+            <div>
+              <div class="investor-name">Ravi Kapoor</div>
+              <div class="investor-firm">Nexus Ventures · Partner</div>
+            </div>
+            <div class="match-score">
+              <div class="match-pct">94%</div>
+              <div class="match-label">Match</div>
+            </div>
+          </div>
+          <div class="investor-sectors">
+            <span class="tag accent" style="font-size:10px">FinTech</span>
+            <span class="tag" style="font-size:10px">SaaS</span>
+            <span class="tag" style="font-size:10px">B2B</span>
+          </div>
+          <div class="investor-focus">Ticket Size: <strong>₹50L – ₹2Cr</strong> · Focus: <strong>Seed & Series
+              A</strong></div>
+          <div style="display:flex; gap:8px;"><button class="btn btn-primary"
+              style="flex:1; font-size:12px; padding:8px;">Send Request</button><button class="btn btn-ghost"
+              style="font-size:12px; padding:8px 12px;">Profile</button></div>
+        </div>
+        <div class="investor-card">
+          <div class="investor-header">
+            <div class="investor-avatar" style="background:linear-gradient(135deg,#065f46,#10b981);">PS</div>
+            <div>
+              <div class="investor-name">Priya Sharma</div>
+              <div class="investor-firm">Sequoia India · Principal</div>
+            </div>
+            <div class="match-score">
+              <div class="match-pct">87%</div>
+              <div class="match-label">Match</div>
+            </div>
+          </div>
+          <div class="investor-sectors">
+            <span class="tag success" style="font-size:10px">HealthTech</span>
+            <span class="tag" style="font-size:10px">DeepTech</span>
+          </div>
+          <div class="investor-focus">Ticket Size: <strong>₹1Cr – ₹5Cr</strong> · Focus: <strong>Series A</strong></div>
+          <div style="display:flex; gap:8px;"><button class="btn btn-primary"
+              style="flex:1; font-size:12px; padding:8px;">Send Request</button><button class="btn btn-ghost"
+              style="font-size:12px; padding:8px 12px;">Profile</button></div>
+        </div>
+        <div class="investor-card">
+          <div class="investor-header">
+            <div class="investor-avatar" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);">AM</div>
+            <div>
+              <div class="investor-name">Amit Mehta</div>
+              <div class="investor-firm">Blume Ventures · MD</div>
+            </div>
+            <div class="match-score">
+              <div class="match-pct">81%</div>
+              <div class="match-label">Match</div>
+            </div>
+          </div>
+          <div class="investor-sectors">
+            <span class="tag"
+              style="font-size:10px; background:rgba(139,92,246,0.12); color:#a78bfa; border-color:rgba(139,92,246,0.25);">EdTech</span>
+            <span class="tag" style="font-size:10px">Consumer</span>
+          </div>
+          <div class="investor-focus">Ticket Size: <strong>₹20L – ₹1Cr</strong> · Focus: <strong>Pre-seed &
+              Seed</strong></div>
+          <div style="display:flex; gap:8px;"><button class="btn btn-primary"
+              style="flex:1; font-size:12px; padding:8px;">Send Request</button><button class="btn btn-ghost"
+              style="font-size:12px; padding:8px 12px;">Profile</button></div>
+        </div>
+        <div class="investor-card">
+          <div class="investor-header">
+            <div class="investor-avatar" style="background:linear-gradient(135deg,#b45309,#f59e0b);">SV</div>
+            <div>
+              <div class="investor-name">Sunita Verma</div>
+              <div class="investor-firm">Peak XV · Partner</div>
+            </div>
+            <div class="match-score">
+              <div class="match-pct">76%</div>
+              <div class="match-label">Match</div>
+            </div>
+          </div>
+          <div class="investor-sectors">
+            <span class="tag"
+              style="font-size:10px; background:rgba(245,158,11,0.12); color:var(--warning); border-color:rgba(245,158,11,0.25);">AgriTech</span>
+            <span class="tag accent" style="font-size:10px">FinTech</span>
+          </div>
+          <div class="investor-focus">Ticket Size: <strong>₹2Cr – ₹10Cr</strong> · Focus: <strong>Growth</strong></div>
+          <div style="display:flex; gap:8px;"><button class="btn btn-primary"
+              style="flex:1; font-size:12px; padding:8px;">Send Request</button><button class="btn btn-ghost"
+              style="font-size:12px; padding:8px 12px;">Profile</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ NOTIFICATIONS PAGE ══ -->
+  </main>
+<div id="startupModal" class="modal-overlay" style="display:none;">
+  <div class="modal-content" style="max-width: 800px; max-height: 90vh; overflow-y: auto;">
+    <div class="modal-header">
+      <h2 id="modalTitle">Startup Details</h2>
+      <button onclick="closeModal()" class="close-btn">&times;</button>
+    </div>
+    
+    <form id="startupForm" style="padding: 20px;">
+      <input type="hidden" id="editId">
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <div>
+          <label>Startup Name</label>
+          <input type="text" name="startup_name" id="field_startup_name" class="form-control">
+        </div>
+        <div>
+          <label>Sector</label>
+          <input type="text" name="sector" id="field_sector" class="form-control">
+        </div>
+
+        <div>
+          <label>Stage</label>
+          <input type="text" name="stage" id="field_stage" class="form-control">
+        </div>
+        <div>
+          <label>Funding Required (₹)</label>
+          <input type="number" name="funding_required" id="field_funding_required" class="form-control">
+        </div>
+
+        <div style="grid-column: span 2;">
+          <label>Problem Statement</label>
+          <textarea name="problem_statement" id="field_problem_statement" class="form-control"></textarea>
+        </div>
+        <div style="grid-column: span 2;">
+          <label>Solution</label>
+          <textarea name="solution" id="field_solution" class="form-control"></textarea>
+        </div>
+
+        <div style="grid-column: span 2;">
+          <label>Website</label>
+          <input type="text" name="website" id="field_website" class="form-control">
+        </div>
+      </div>
+
+      <div class="modal-footer" style="margin-top: 20px;">
+        <button type="button" id="saveBtn" class="btn btn-primary" onclick="saveChanges()">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="startupdashboard.js"></script>
+</body>
+
+</html>

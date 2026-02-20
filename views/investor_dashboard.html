@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investor Dashboard — Startup India</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;0,900;1,300;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════ RESET & TOKENS ═══════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #0b0e14;
+      --ink-2: #1a1f2e;
+      --ink-3: #262d3f;
+      --surface: #f4f2ed;
+      --parchment: #eae7df;
+      --gold: #c9a84c;
+      --gold-lt: #e8d5a0;
+      --gold-dk: #8a6b1e;
+      --green: #2e6b4f;
+      --green-lt: #d4ede2;
+      --red: #9b2c2c;
+      --red-lt: #fde8e8;
+      --blue: #1e3a6e;
+      --blue-lt: #dce8f8;
+      --text: #1a1f2e;
+      --text-2: #4a5368;
+      --text-3: #8a93a8;
+      --border: rgba(0, 0, 0, 0.09);
+      --radius: 12px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.07);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.10);
+      --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.15);
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════ LAYOUT ═══════════════════════════ */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: auto 1fr;
+      min-height: 100vh;
+    }
+
+    /* ═══════════════════════════ SIDEBAR ═══════════════════════════ */
+    .sidebar {
+      grid-row: 1 / -1;
+      background: var(--ink);
+      color: #fff;
+      padding: 28px 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .sidebar-logo {
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo-wordmark {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold-lt);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 3px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      padding: 0 10px;
+      margin-bottom: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: rgba(201, 168, 76, 0.15);
+      color: var(--gold-lt);
+    }
+
+    .nav-item svg {
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .user-avatar-sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 13px;
+      color: #fff;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .user-info-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .user-info-role {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* ═══════════════════════════ TOPBAR ═══════════════════════════ */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-title {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dk);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--parchment);
+    }
+
+    .btn-ink {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-ink:hover {
+      background: var(--ink-3);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-green:hover {
+      opacity: 0.88;
+    }
+
+    /* ═══════════════════════════ MAIN ═══════════════════════════ */
+    .main {
+      padding: 32px;
+      overflow-y: auto;
+    }
+
+    /* ═══════════════════════════ HERO ═══════════════════════════ */
+    .hero {
+      background: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 168, 76, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: 200px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(46, 107, 79, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+      border: 3px solid rgba(201, 168, 76, 0.4);
+    }
+
+    .hero-info {
+      flex: 1;
+    }
+
+    .hero-greeting {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .hero-name {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-tag {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 500;
+    }
+
+    .hero-tag.gold {
+      background: rgba(201, 168, 76, 0.15);
+      border-color: rgba(201, 168, 76, 0.3);
+      color: var(--gold-lt);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 0;
+    }
+
+    .hero-stat {
+      text-align: right;
+      padding: 0 24px;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-stat:first-child {
+      border-left: none;
+    }
+
+    .hero-stat-val {
+      font-family: 'Fraunces', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold-lt);
+      line-height: 1;
+    }
+
+    .hero-stat-lbl {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 4px;
+    }
+
+    /* ═══════════════════════════ FILTERS ═══════════════════════════ */
+    .filters-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .filter-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-right: 4px;
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+      min-width: 140px;
+    }
+
+    .filter-select:focus {
+      border-color: var(--gold);
+    }
+
+    .filter-search {
+      flex: 1;
+      min-width: 180px;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      outline: none;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+
+    .filter-search:focus {
+      border-color: var(--gold);
+    }
+
+    .filter-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+    }
+
+    .results-count {
+      margin-left: auto;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-3);
+    }
+
+    /* ═══════════════════════════ STARTUP GRID ═══════════════════════════ */
+    .startups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .startup-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .startup-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(201, 168, 76, 0.35);
+    }
+
+    .card-match-bar {
+      height: 4px;
+      background: var(--parchment);
+      position: relative;
+    }
+
+    .card-match-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dk), var(--gold));
+      transition: width 0.6s ease;
+    }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .card-sector-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--parchment);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .card-match-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .match-pct {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .match-pct.high {
+      color: var(--green);
+    }
+
+    .match-pct.mid {
+      color: var(--gold-dk);
+    }
+
+    .match-pct.low {
+      color: var(--text-3);
+    }
+
+    .match-lbl {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    .card-name {
+      font-family: 'Fraunces', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      line-height: 1.2;
+    }
+
+    .card-founder {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+
+    .tag-sector {
+      background: var(--blue-lt);
+      color: var(--blue);
+    }
+
+    .tag-stage {
+      background: var(--green-lt);
+      color: var(--green);
+    }
+
+    .tag-other {
+      background: var(--parchment);
+      color: var(--text-2);
+    }
+
+    .card-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .metric-lbl {
+      font-size: 10px;
+      color: var(--text-3);
+      margin-bottom: 2px;
+    }
+
+    .metric-val {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+    }
+
+    .card-footer-info {
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    /* ═══════════════════════════ EMPTY STATE ═══════════════════════════ */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-3);
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .empty-title {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      color: var(--text-2);
+      margin-bottom: 8px;
+    }
+
+    /* ═══════════════════════════ SKELETON LOADER ═══════════════════════════ */
+    @keyframes shimmer {
+      0% {
+        background-position: -400px 0;
+      }
+
+      100% {
+        background-position: 400px 0;
+      }
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 6px;
+    }
+
+    .skeleton-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      height: 240px;
+    }
+
+    /* ═══════════════════════════ MODAL ═══════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 14, 20, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.25s;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 1;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .modal-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .modal-sector-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--parchment);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .modal-startup-name {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-founder {
+      font-size: 13px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .close-btn:hover {
+      background: var(--red-lt);
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .modal-match-banner {
+      background: var(--ink);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .modal-match-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .modal-match-pct {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--gold-lt);
+    }
+
+    .modal-match-bar-wrap {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .modal-match-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dk), var(--gold));
+      border-radius: 3px;
+    }
+
+    .modal-body {
+      padding: 28px;
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .modal-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .modal-metric {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-metric-lbl {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 6px;
+    }
+
+    .modal-metric-val {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-head {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+
+    .section-text {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-2);
+      margin-bottom: 24px;
+    }
+
+    .modal-footer {
+      padding: 20px 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border-radius: 0 0 20px 20px;
+    }
+
+    .contact-form-wrap {
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    .contact-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      resize: none;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-top: 10px;
+      background: var(--surface);
+    }
+
+    .contact-textarea:focus {
+      border-color: var(--gold);
+    }
+
+    /* ═══════════════════════════ TOAST ═══════════════════════════ */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--ink);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--gold);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.success {
+      border-left-color: var(--green);
+    }
+
+    .toast.error {
+      border-left-color: var(--red);
+    }
+
+    /* ═══════════════════════════ RESPONSIVE ═══════════════════════════ */
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .modal-metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ══ Scroll behaviour for sidebar */
+    .sidebar::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="layout">
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-wordmark">Startup India</div>
+        <div class="logo-sub">Investor Portal</div>
+      </div>
+
+      <nav class="nav-group">
+        <div class="nav-label">Navigation</div>
+        <div class="nav-item active">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+          Dashboard
+        </div>
+        <a href="investor_profile.html">
+        <div class="nav-item" >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          My Profile
+
+        </div>
+        </a>
+        <div class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          Messages
+          <span id="msgBadge"
+            style="margin-left:auto; background:var(--gold); color:var(--ink); font-size:10px; font-weight:700; padding:2px 7px; border-radius:20px; display:none;"></span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar-sm" id="sidebarAvatar">IV</div>
+          <div>
+            <div class="user-info-name" id="sidebarName">Investor</div>
+            <div class="user-info-role">Investor Account</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══ TOPBAR ══ -->
+    <header class="topbar">
+      <div class="topbar-title">Startup Discover</div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" onclick="location.href='/logout'">Sign Out</button>
+      </div>
+    </header>
+
+    <!-- ══ MAIN ══ -->
+    <main class="main">
+
+      <!-- HERO -->
+      <div class="hero" id="heroSection">
+        <div class="hero-avatar" id="heroAvatar">IV</div>
+        <div class="hero-info">
+          <div class="hero-greeting">Welcome back</div>
+          <div class="hero-name" id="heroName">Loading…</div>
+          <div class="hero-meta" id="heroMeta"></div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-val" id="statStartups">—</div>
+            <div class="hero-stat-lbl">Startups</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val" id="statHigh">—</div>
+            <div class="hero-stat-lbl">High Match</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val" id="statAvg">—</div>
+            <div class="hero-stat-lbl">Avg Score</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="filters-bar">
+        <span class="filter-label">Filter</span>
+
+        <select class="filter-select" id="filterSector" onchange="applyFilters()">
+          <option value="">All Sectors</option>
+          <option>FinTech</option>
+          <option>HealthTech</option>
+          <option>EdTech</option>
+          <option>AgriTech</option>
+          <option>CleanTech</option>
+          <option>SaaS / B2B</option>
+          <option>E-Commerce</option>
+          <option>AI / ML</option>
+          <option>DeepTech</option>
+          <option>Logistics</option>
+          <option>Gaming</option>
+        </select>
+
+        <select class="filter-select" id="filterStage" onchange="applyFilters()">
+          <option value="">All Stages</option>
+          <option>Idea</option>
+          <option>MVP</option>
+          <option>Revenue</option>
+          <option>Scaling</option>
+        </select>
+
+        <select class="filter-select" id="filterSort" onchange="applyFilters()">
+          <option value="match">Sort: Best Match</option>
+          <option value="funding_asc">Funding: Low to High</option>
+          <option value="funding_desc">Funding: High to Low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+
+        <div class="filter-divider"></div>
+        <input class="filter-search" id="filterSearch" type="text" placeholder="Search startup or founder…"
+          oninput="applyFilters()" />
+        <span class="results-count" id="resultsCount">— startups</span>
+      </div>
+
+      <!-- GRID -->
+      <div class="startups-grid" id="startupsGrid">
+        <!-- skeleton loaders -->
+        <div class="skeleton-card">
+          <div class="skeleton" style="height:20px;width:60%;margin-bottom:12px;"></div>
+          <div class="skeleton" style="height:14px;width:40%;margin-bottom:24px;"></div>
+          <div class="skeleton" style="height:60px;"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton" style="height:20px;width:70%;margin-bottom:12px;"></div>
+          <div class="skeleton" style="height:14px;width:35%;margin-bottom:24px;"></div>
+          <div class="skeleton" style="height:60px;"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton" style="height:20px;width:55%;margin-bottom:12px;"></div>
+          <div class="skeleton" style="height:14px;width:45%;margin-bottom:24px;"></div>
+          <div class="skeleton" style="height:60px;"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══════════ STARTUP DETAIL MODAL ══════════ -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modalBox">
+
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div class="modal-sector-icon" id="modalIcon">🚀</div>
+          <div>
+            <div class="modal-startup-name" id="modalName">—</div>
+            <div class="modal-founder" id="modalFounder">—</div>
+          </div>
+        </div>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="modal-match-banner">
+        <div>
+          <div class="modal-match-text">Match Score</div>
+          <div class="modal-match-pct" id="modalMatchPct">—%</div>
+        </div>
+        <div class="modal-match-bar-wrap">
+          <div class="modal-match-bar-fill" id="modalMatchBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-tags" id="modalTags"></div>
+
+        <div class="modal-metrics" id="modalMetrics"></div>
+
+        <div class="section-head">Problem Statement</div>
+        <div class="section-text" id="modalProblem">—</div>
+
+        <div class="section-head">Solution</div>
+        <div class="section-text" id="modalSolution">—</div>
+
+        <div class="section-head">Unique Value Proposition</div>
+        <div class="section-text" id="modalUVP">—</div>
+
+        <div class="section-head">Achievements</div>
+        <div class="section-text" id="modalAchievements">—</div>
+
+        <div class="contact-form-wrap" id="contactFormWrap" style="display:none;">
+          <div class="section-head">Send a Message</div>
+          <textarea class="contact-textarea" id="contactMsg"
+            placeholder="Introduce yourself and explain why you're interested in this startup…"></textarea>
+          <div style="margin-top:10px; display:flex; gap:10px;">
+            <button class="btn btn-green" onclick="sendMessage()">Send Introduction</button>
+            <button class="btn btn-ghost" onclick="cancelContact()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-gold" onclick="toggleContactForm()" id="contactBtn">Contact Founder</button>
+        <button class="btn btn-ghost" id="websiteBtn" onclick="openWebsite()" style="display:none;">Visit
+          Website</button>
+        <button class="btn btn-ghost" id="videoBtn" onclick="openVideo()" style="display:none;">Pitch Video</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ═══════════════════════════════════════════════
+       DATA & STATE
+    ═══════════════════════════════════════════════ */
+    let allStartups = [];
+    let currentStartup = null;
+
+    const SECTOR_ICONS = {
+      'FinTech': '💳', 'HealthTech': '🏥', 'EdTech': '📚',
+      'AgriTech': '🌾', 'CleanTech': '♻️', 'SaaS / B2B': '☁️',
+      'E-Commerce': '🛒', 'AI / ML': '🤖', 'DeepTech': '🔬',
+      'Logistics': '🚚', 'Gaming': '🎮', 'Other': '🚀'
+    };
+
+    /* ═══════════════════════════════════════════════
+       INIT
+    ═══════════════════════════════════════════════ */
+    document.addEventListener('DOMContentLoaded', async () => {
+      await Promise.all([loadProfile(), loadStartups()]);
+    });
+
+    async function safeJson(res) {
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) {
+        // Server returned HTML (probably login redirect)
+        if (res.status === 401 || res.url.includes('login')) {
+          window.location.href = '/login';
+        }
+        throw new Error(`Expected JSON but got ${ct} (status ${res.status})`);
+      }
+      return res.json();
+    }
+
+    async function loadProfile() {
+      try {
+        const [meRes, profileRes] = await Promise.all([
+          fetch('/api/me'),
+          fetch('/api/investor-profile')
+        ]);
+
+        // If either returns 401, redirect to login
+        if (meRes.status === 401 || profileRes.status === 401) {
+          window.location.href = '/login';
+          return;
+        }
+
+        const meData = await safeJson(meRes);
+        const profileData = await safeJson(profileRes);
+
+        if (meData.success) {
+          const user = meData.user;
+          const initials = user.name ? user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) : 'IV';
+          document.getElementById('heroAvatar').textContent = initials;
+          document.getElementById('heroName').textContent = user.name || 'Investor';
+          document.getElementById('sidebarAvatar').textContent = initials;
+          document.getElementById('sidebarName').textContent = user.name || 'Investor';
+
+          const meta = document.getElementById('heroMeta');
+          if (user.city) meta.innerHTML += `<span class="hero-tag">📍 ${user.city}</span>`;
+          if (user.niches) meta.innerHTML += `<span class="hero-tag">${user.niches}</span>`;
+        }
+
+        if (profileData.success && profileData.profile) {
+          const p = profileData.profile;
+          const meta = document.getElementById('heroMeta');
+          if (p.stage) meta.innerHTML += `<span class="hero-tag gold">Stage: ${p.stage}</span>`;
+          if (p.sectors) {
+            p.sectors.split(',').forEach(s => {
+              meta.innerHTML += `<span class="hero-tag gold">${s.trim()}</span>`;
+            });
+          }
+          if (p.min_investment && p.max_investment) {
+            meta.innerHTML += `<span class="hero-tag">₹${Number(p.min_investment).toLocaleString('en-IN')} – ₹${Number(p.max_investment).toLocaleString('en-IN')}</span>`;
+          }
+        }
+      } catch (e) {
+        console.error('Profile load error:', e);
+      }
+    }
+
+    async function loadStartups() {
+      try {
+        const res = await fetch('/api/matched-startups');
+        if (res.status === 401) { window.location.href = '/login'; return; }
+        const data = await safeJson(res);
+
+        if (!data.success) {
+          showError('Could not load startups. Please refresh.');
+          return;
+        }
+
+        allStartups = data.startups || [];
+        updateHeroStats(allStartups);
+        renderCards(allStartups);
+      } catch (e) {
+        showError('Network error loading startups.');
+        console.error(e);
+      }
+    }
+
+    /* ═══════════════════════════════════════════════
+       STATS
+    ═══════════════════════════════════════════════ */
+    function updateHeroStats(startups) {
+      document.getElementById('statStartups').textContent = startups.length;
+      const highMatch = startups.filter(s => s.match_score >= 75).length;
+      document.getElementById('statHigh').textContent = highMatch;
+      const avg = startups.length
+        ? Math.round(startups.reduce((s, x) => s + x.match_score, 0) / startups.length)
+        : 0;
+      document.getElementById('statAvg').textContent = avg + '%';
+    }
+
+    /* ═══════════════════════════════════════════════
+       FILTERS
+    ═══════════════════════════════════════════════ */
+    function applyFilters() {
+      const sector = document.getElementById('filterSector').value;
+      const stage = document.getElementById('filterStage').value;
+      const sort = document.getElementById('filterSort').value;
+      const search = document.getElementById('filterSearch').value.toLowerCase();
+
+      let filtered = allStartups.filter(s => {
+        const matchSector = !sector || s.sector === sector;
+        const matchStage = !stage || s.stage === stage;
+        const matchSearch = !search ||
+          (s.startup_name && s.startup_name.toLowerCase().includes(search)) ||
+          (s.founder_name && s.founder_name.toLowerCase().includes(search)) ||
+          (s.sector && s.sector.toLowerCase().includes(search));
+        return matchSector && matchStage && matchSearch;
+      });
+
+      if (sort === 'match') filtered.sort((a, b) => b.match_score - a.match_score);
+      if (sort === 'funding_asc') filtered.sort((a, b) => (a.funding_required || 0) - (b.funding_required || 0));
+      if (sort === 'funding_desc') filtered.sort((a, b) => (b.funding_required || 0) - (a.funding_required || 0));
+      if (sort === 'name') filtered.sort((a, b) => (a.startup_name || '').localeCompare(b.startup_name || ''));
+
+      renderCards(filtered);
+    }
+
+    /* ═══════════════════════════════════════════════
+       RENDER CARDS
+    ═══════════════════════════════════════════════ */
+    function renderCards(startups) {
+      const grid = document.getElementById('startupsGrid');
+      document.getElementById('resultsCount').textContent = `${startups.length} startup${startups.length !== 1 ? 's' : ''}`;
+
+      if (!startups.length) {
+        grid.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-title">No startups found</div>
+        <p>Try adjusting your filters to see more results.</p>
+      </div>`;
+        return;
+      }
+
+      grid.innerHTML = startups.map(s => {
+        const icon = SECTOR_ICONS[s.sector] || '🚀';
+        const score = s.match_score || 50;
+        const scoreClass = score >= 75 ? 'high' : score >= 55 ? 'mid' : 'low';
+        const funding = s.funding_required ? `₹${Number(s.funding_required).toLocaleString('en-IN')}` : 'N/A';
+        const equity = s.equity_offered ? `${s.equity_offered}%` : 'N/A';
+
+        return `
+    <div class="startup-card" onclick="openModal(${s.id})">
+      <div class="card-match-bar">
+        <div class="card-match-fill" style="width:${score}%"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-sector-icon">${icon}</div>
+          <div class="card-match-badge">
+            <div class="match-pct ${scoreClass}">${score}%</div>
+            <div class="match-lbl">Match</div>
+          </div>
+        </div>
+        <div class="card-name">${s.startup_name || 'Unnamed Startup'}</div>
+        <div class="card-founder">by ${s.founder_name || 'Unknown'}</div>
+        <div class="card-tags">
+          ${s.sector ? `<span class="tag tag-sector">${s.sector}</span>` : ''}
+          ${s.stage ? `<span class="tag tag-stage">${s.stage}</span>` : ''}
+          ${s.revenue_model ? `<span class="tag tag-other">${s.revenue_model}</span>` : ''}
+        </div>
+        <div class="card-metrics">
+          <div class="metric-box">
+            <div class="metric-lbl">Seeking</div>
+            <div class="metric-val">${funding}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">Equity</div>
+            <div class="metric-val">${equity}</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="card-footer-info">${s.team_size || 'Team size N/A'} · ${s.funding_round || ''}</div>
+        <button class="btn btn-ghost" style="font-size:11px; padding:6px 12px;" onclick="event.stopPropagation(); openModal(${s.id})">View →</button>
+      </div>
+    </div>`;
+      }).join('');
+    }
+
+    /* ═══════════════════════════════════════════════
+       MODAL
+    ═══════════════════════════════════════════════ */
+    async function openModal(id) {
+      try {
+        const res = await fetch(`/api/startup/${id}`);
+        if (res.status === 401) { window.location.href = '/login'; return; }
+        const data = await safeJson(res);
+        if (!data.success) { showToast('Could not load startup details.', 'error'); return; }
+
+        // Find match score from our local data
+        const local = allStartups.find(s => s.id === id);
+        const score = local ? local.match_score : 50;
+
+        currentStartup = { ...data.startup, match_score: score };
+        populateModal(currentStartup);
+        document.getElementById('modalOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      } catch (e) {
+        showToast('Failed to load startup.', 'error');
+        console.error(e);
+      }
+    }
+
+    function populateModal(s) {
+      const icon = SECTOR_ICONS[s.sector] || '🚀';
+      document.getElementById('modalIcon').textContent = icon;
+      document.getElementById('modalName').textContent = s.startup_name || '—';
+      document.getElementById('modalFounder').textContent = `Founded by ${s.founder_name || '—'} · ${s.founder_email || ''}`;
+
+      const score = s.match_score || 50;
+      const scoreClass = score >= 75 ? 'high' : score >= 55 ? 'mid' : 'low';
+      document.getElementById('modalMatchPct').textContent = score + '%';
+      document.getElementById('modalMatchPct').className = `modal-match-pct ${scoreClass}`;
+      document.getElementById('modalMatchBar').style.width = score + '%';
+
+      // Tags
+      const tagsEl = document.getElementById('modalTags');
+      tagsEl.innerHTML = '';
+      if (s.sector) tagsEl.innerHTML += `<span class="tag tag-sector">${s.sector}</span>`;
+      if (s.sub_sector) tagsEl.innerHTML += `<span class="tag tag-other">${s.sub_sector}</span>`;
+      if (s.stage) tagsEl.innerHTML += `<span class="tag tag-stage">${s.stage}</span>`;
+      if (s.funding_round) tagsEl.innerHTML += `<span class="tag tag-other">${s.funding_round}</span>`;
+      if (s.revenue_model) tagsEl.innerHTML += `<span class="tag tag-other">${s.revenue_model}</span>`;
+      if (s.team_size) tagsEl.innerHTML += `<span class="tag tag-other">👥 ${s.team_size}</span>`;
+
+      // Metrics
+      document.getElementById('modalMetrics').innerHTML = `
+    <div class="modal-metric">
+      <div class="modal-metric-lbl">Funding Required</div>
+      <div class="modal-metric-val">${s.funding_required ? '₹' + Number(s.funding_required).toLocaleString('en-IN') : 'N/A'}</div>
+    </div>
+    <div class="modal-metric">
+      <div class="modal-metric-lbl">Equity Offered</div>
+      <div class="modal-metric-val">${s.equity_offered ? s.equity_offered + '%' : 'N/A'}</div>
+    </div>
+    <div class="modal-metric">
+      <div class="modal-metric-lbl">Monthly Revenue</div>
+      <div class="modal-metric-val">${s.monthly_revenue ? '₹' + Number(s.monthly_revenue).toLocaleString('en-IN') : 'Pre-revenue'}</div>
+    </div>
+    <div class="modal-metric">
+      <div class="modal-metric-lbl">Current Users</div>
+      <div class="modal-metric-val">${s.current_users || 'N/A'}</div>
+    </div>
+    <div class="modal-metric">
+      <div class="modal-metric-lbl">Target Audience</div>
+      <div class="modal-metric-val" style="font-size:13px;">${s.target_audience || 'N/A'}</div>
+    </div>
+    <div class="modal-metric">
+      <div class="modal-metric-lbl">Previous Funding</div>
+      <div class="modal-metric-val">${s.previous_funding && s.previous_funding !== '0' ? '₹' + Number(s.previous_funding).toLocaleString('en-IN') : 'None'}</div>
+    </div>
+  `;
+
+      document.getElementById('modalProblem').textContent = s.problem_statement || 'Not provided';
+      document.getElementById('modalSolution').textContent = s.solution || 'Not provided';
+      document.getElementById('modalUVP').textContent = s.unique_value || 'Not provided';
+      document.getElementById('modalAchievements').textContent = s.achievements || 'None listed';
+
+      // Links
+      const websiteBtn = document.getElementById('websiteBtn');
+      const videoBtn = document.getElementById('videoBtn');
+      websiteBtn.style.display = s.website ? 'inline-flex' : 'none';
+      videoBtn.style.display = s.pitch_video_url ? 'inline-flex' : 'none';
+
+      // Reset contact form
+      document.getElementById('contactFormWrap').style.display = 'none';
+      document.getElementById('contactMsg').value = '';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+      currentStartup = null;
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+
+    function openWebsite() {
+      if (currentStartup?.website) window.open(currentStartup.website, '_blank');
+    }
+    function openVideo() {
+      if (currentStartup?.pitch_video_url) window.open(currentStartup.pitch_video_url, '_blank');
+    }
+
+    /* ═══════════════════════════════════════════════
+       CONTACT / MESSAGE
+    ═══════════════════════════════════════════════ */
+    function toggleContactForm() {
+      const wrap = document.getElementById('contactFormWrap');
+      wrap.style.display = wrap.style.display === 'none' ? 'block' : 'none';
+      if (wrap.style.display === 'block') {
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      }
+    }
+    function cancelContact() {
+      document.getElementById('contactFormWrap').style.display = 'none';
+      document.getElementById('contactMsg').value = '';
+    }
+
+    async function sendMessage() {
+      if (!currentStartup) return;
+      const msg = document.getElementById('contactMsg').value.trim();
+      if (!msg) { showToast('Please write a message first.', 'error'); return; }
+
+      try {
+        // 1. Create or get conversation
+        const convRes = await fetch('/api/conversations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ startup_id: currentStartup.id })
+        });
+        if (convRes.status === 401) { window.location.href = '/login'; return; }
+        const convData = await safeJson(convRes);
+        if (!convData.success) { showToast('Could not start conversation.', 'error'); return; }
+
+        // 2. Send connection request
+        await fetch('/api/connection-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ startup_id: currentStartup.id, message: msg })
+        });
+
+        // 3. Send first message
+        await fetch(`/api/conversations/${convData.id}/messages`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg })
+        });
+
+        showToast('Message sent successfully!', 'success');
+        cancelContact();
+        closeModal();
+      } catch (e) {
+        showToast('Failed to send message.', 'error');
+        console.error(e);
+      }
+    }
+
+    /* ═══════════════════════════════════════════════
+       TOAST
+    ═══════════════════════════════════════════════ */
+    function showToast(msg, type = '') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `toast ${type} show`;
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+    function showError(msg) {
+      document.getElementById('startupsGrid').innerHTML = `
+    <div class="empty-state">
+      <div class="empty-icon">⚠️</div>
+      <div class="empty-title">Something went wrong</div>
+      <p>${msg}</p>
+    </div>`;
+    }
+
+    /* Keyboard close */
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+
+</html>

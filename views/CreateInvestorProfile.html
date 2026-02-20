@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Create Profile</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --accent: #2563eb;
+            --radius: 12px
+        }
+
+        * { box-sizing: border-box }
+
+        body {
+            font-family: Inter, system-ui, Segoe UI, Roboto, Arial;
+            line-height: 1.4;
+            margin: 0;
+            background: linear-gradient(180deg, #eef2ff 0%, #fff 100%);
+            color: #0f172a
+        }
+
+        .container { margin: 40px auto; padding: 24px }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: 0 6px 20px rgba(2, 6, 23, 0.08);
+            padding: 28px;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start
+        }
+
+        .left { flex: 1; min-width: 260px }
+        .right { flex: 1.2 }
+
+        h1 { font-size: 1.4rem; margin: 0 0 8px }
+
+        p.lead { margin: 0 0 18px; color: var(--muted) }
+
+        .tabs { display: flex; gap: 8px; margin-bottom: 18px }
+
+        .tab {
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #f3f4f6;
+            color: #111827;
+            font-size: 0.95rem;
+            border: 1px solid transparent
+        }
+
+        .tab.active { background: var(--accent); color: #fff }
+
+        form { display: block }
+
+        .field { display: flex; flex-direction: column; margin-bottom: 12px }
+
+        label { font-size: 0.85rem; margin-bottom: 6px; color: var(--muted) }
+
+        input, select {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #e6e9ef;
+            font-size: 0.95rem
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
+        .grid-2 { grid-template-columns: repeat(2, 1fr) }
+
+        .actions { display: flex; gap: 12px; align-items: center; margin-top: 8px }
+
+        button.primary {
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 0;
+            cursor: pointer
+        }
+
+        button.ghost {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid #dbeafe;
+            padding: 9px 12px;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        .muted { color: var(--muted); font-size: 0.9rem }
+        .hidden { display: none }
+
+        /* Niche Selection Styling */
+        .niche-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 10px;
+            border: 1px solid #e6e9ef;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .niche-chip {
+            padding: 6px 12px;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .niche-chip:hover { background: #e5e7eb; }
+
+        .niche-chip.selected {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .field label span {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: normal;
+            margin-left: 4px;
+        }
+
+        @media (max-width:820px) {
+            .card { flex-direction: column }
+            .grid { grid-template-columns: 1fr }
+            .grid-2 { grid-template-columns: 1fr }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="left">
+                <h1>Create your profile</h1>
+                <p class="lead">Fill in your details to join. Choose the correct profile type.</p>
+                <div class="tabs" role="tablist" aria-label="Profile type tabs">
+
+                    <div id="tab-user" class="tab" role="tab" aria-selected="false" tabindex="0">Startup</div>
+                    <div id="tab-investor" class="tab active" role="tab" aria-selected="true" tabindex="0">Investor</div>
+                </div>
+                <p class="muted">Investor form is shown by default; switch to Startup when needed.</p>
+            </div>
+
+            <div class="right">
+
+                <!-- Startup form: hidden by default -->
+                <form id="form-startup" class="startup-form hidden" autocomplete="on" novalidate>
+                    <div class="grid">
+                        <div class="field">
+                            <label for="firstName">First name</label>
+                            <input id="firstName" name="firstName" type="text" placeholder="First name" required />
+                        </div>
+                        <div class="field">
+                            <label for="middleName">Second name</label>
+                            <input id="middleName" name="middleName" type="text" placeholder="Second name" />
+                        </div>
+                        <div class="field">
+                            <label for="surname">Surname</label>
+                            <input id="surname" name="surname" type="text" placeholder="Surname" required />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="Email" required />
+                    </div>
+                    <div class="grid-2 grid" style="margin-top:6px">
+                        <div class="field">
+                            <label for="phone">Phone number</label>
+                            <input id="phone" name="phone" type="tel" placeholder="e.g. +1 555 555 555" required />
+                        </div>
+                        <div class="field">
+                            <label for="city">City</label>
+                            <input id="city" name="city" type="text" placeholder="City" required />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="company">Company name</label>
+                        <input id="company" name="company" type="text" placeholder="Company or organisation" />
+                    </div>
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input id="username" name="username" type="text" placeholder="Enter username" />
+                    </div>
+                    <div class="field">
+                        <label>Interested Niches <span>(Select all that apply)</span></label>
+                        <div class="niche-container" id="startup-niches">
+                            <div class="niche-chip" data-value="AI/ML">AI/ML</div>
+                            <div class="niche-chip" data-value="Gaming">Gaming</div>
+                            <div class="niche-chip" data-value="SaaS">SaaS</div>
+                            <div class="niche-chip" data-value="FinTech">FinTech</div>
+                            <div class="niche-chip" data-value="HealthTech">HealthTech</div>
+                            <div class="niche-chip" data-value="E-commerce">E-commerce</div>
+                            <div class="niche-chip" data-value="Web3/Crypto">Web3/Crypto</div>
+                            <div class="niche-chip" data-value="EdTech">EdTech</div>
+                        </div>
+                        <div style="display: flex; gap: 8px; margin-top: 10px;">
+                            <input type="text" id="custom-niche-input" placeholder="Add custom niche (e.g. CleanTech)" style="flex: 1;">
+                            <button type="button" id="add-niche-btn" class="ghost" style="white-space: nowrap;">+ Add</button>
+                        </div>
+                        <input type="hidden" name="niches" id="selected-niches-hidden">
+                    </div>
+                    <div class="grid-2 grid">
+                        <div class="field">
+                            <label for="password">Create password</label>
+                            <input id="password" name="password" type="password" placeholder="Create password" minlength="8" required />
+                        </div>
+                        <div class="field">
+                            <label for="confirmPassword">Confirm password</label>
+                            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Confirm password" minlength="8" required />
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" id="StartupProfileSubmit" class="primary">Create Startup Profile</button>
+                        <button type="button" id="showInvestor" class="ghost">Switch to Investor</button>
+                    </div>
+                </form>
+
+                <!-- Investor form: visible by default -->
+                <form id="form-investor" class="investor-form" autocomplete="on" novalidate>
+                    <div class="grid">
+                        <div class="field">
+                            <label for="inv-firstName">First name</label>
+                            <input id="inv-firstName" name="firstName" type="text" placeholder="First name" required />
+                        </div>
+                        <div class="field">
+                            <label for="inv-middleName">Middle name</label>
+                            <input id="inv-middleName" name="middleName" type="text" placeholder="Middle name" />
+                        </div>
+                        <div class="field">
+                            <label for="inv-surname">Surname</label>
+                            <input id="inv-surname" name="surname" type="text" placeholder="Surname" required />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="inv-email">Email</label>
+                        <input id="inv-email" name="email" type="email" placeholder="company@email" required />
+                    </div>
+                    <div class="grid-2 grid" style="margin-top:6px">
+                        <div class="field">
+                            <label for="inv-phone">Phone number</label>
+                            <input id="inv-phone" name="phone" type="tel" placeholder="e.g. +1 555 555 555" />
+                        </div>
+                        <div class="field">
+                            <label for="inv-city">City</label>
+                            <input id="inv-city" name="city" type="text" placeholder="City" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="fundName">Fund / Company</label>
+                        <input id="fundName" name="fundName" type="text" placeholder="Fund or company name" />
+                    </div>
+                    <div class="field">
+                        <label for="inv-userName">Username</label>
+                        <input id="inv-userName" name="userName" type="text" placeholder="Username" />
+                    </div>
+                    <div class="field">
+                        <label for="focus">Investment focus</label>
+                        <select id="focus" name="focus">
+                            <option value="">Select focus (optional)</option>
+                            <option>Early-stage</option>
+                            <option>Growth</option>
+                            <option>Sector-specific</option>
+                            <option>Angel</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Interested Niches <span>(Select all that apply)</span></label>
+                        <div class="niche-container" id="investor-niches">
+                            <div class="niche-chip" data-value="AI/ML">AI/ML</div>
+                            <div class="niche-chip" data-value="Gaming">Gaming</div>
+                            <div class="niche-chip" data-value="SaaS">SaaS</div>
+                            <div class="niche-chip" data-value="FinTech">FinTech</div>
+                            <div class="niche-chip" data-value="HealthTech">HealthTech</div>
+                            <div class="niche-chip" data-value="E-commerce">E-commerce</div>
+                            <div class="niche-chip" data-value="Web3/Crypto">Web3/Crypto</div>
+                            <div class="niche-chip" data-value="EdTech">EdTech</div>
+                        </div>
+                        <div style="display: flex; gap: 8px; margin-top: 10px;">
+                            <input type="text" id="inv-custom-niche-input" placeholder="Add custom niche (e.g. CleanTech)" style="flex: 1;">
+                            <button type="button" id="inv-add-niche-btn" class="ghost" style="white-space: nowrap;">+ Add</button>
+                        </div>
+                        <input type="hidden" name="niches" id="inv-selected-niches-hidden">
+                    </div>
+                    <div class="grid-2 grid">
+                        <div class="field">
+                            <label for="inv-password">Create password</label>
+                            <input id="inv-password" name="password" type="password" placeholder="Create password" minlength="8" />
+                        </div>
+                        <div class="field">
+                            <label for="inv-confirmPassword">Confirm password</label>
+                            <input id="inv-confirmPassword" name="confirmPassword" type="password" placeholder="Confirm password" minlength="8" />
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" class="primary">Create Investor Profile</button>
+                        <button type="button" id="showStartup" class="ghost">Switch to Startup</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    <script src="createprofile.js"></script>
+</body>
+
+</html>

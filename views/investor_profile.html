@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — Startup India Investor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;0,900;1,300;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #0b0e14;
+      --ink-2:     #1a1f2e;
+      --ink-3:     #262d3f;
+      --surface:   #f4f2ed;
+      --parchment: #eae7df;
+      --gold:      #c9a84c;
+      --gold-lt:   #e8d5a0;
+      --gold-dk:   #8a6b1e;
+      --green:     #2e6b4f;
+      --green-lt:  #d4ede2;
+      --red:       #9b2c2c;
+      --red-lt:    #fde8e8;
+      --blue:      #1e3a6e;
+      --blue-lt:   #dce8f8;
+      --text:      #1a1f2e;
+      --text-2:    #4a5368;
+      --text-3:    #8a93a8;
+      --border:    rgba(0,0,0,0.09);
+      --radius:    12px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.15);
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: auto 1fr;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      grid-row: 1 / -1;
+      background: var(--ink);
+      color: #fff;
+      padding: 28px 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .sidebar-logo { padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .logo-wordmark { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: var(--gold-lt); letter-spacing: -0.5px; }
+    .logo-sub { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 3px; }
+
+    .nav-group { display: flex; flex-direction: column; gap: 2px; }
+    .nav-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 0 10px; margin-bottom: 6px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; cursor: pointer; color: rgba(255,255,255,0.55); font-size: 14px; font-weight: 500; transition: all 0.2s; text-decoration: none; }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .nav-item.active { background: rgba(201,168,76,0.15); color: var(--gold-lt); }
+
+    .sidebar-footer { margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .user-pill { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.05); }
+    .user-avatar-sm { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-dk), var(--gold)); display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 13px; color: #fff; font-weight: 700; flex-shrink: 0; }
+    .user-info-name { font-size: 13px; font-weight: 600; color: #fff; }
+    .user-info-role { font-size: 11px; color: rgba(255,255,255,0.35); }
+
+    /* ── TOPBAR ── */
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+    .topbar-title { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--ink); }
+    .topbar-actions { display: flex; align-items: center; gap: 12px; }
+
+    /* ── BUTTONS ── */
+    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: 8px; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-gold:hover { background: var(--gold-dk); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--text-2); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--parchment); }
+    .btn-ink { background: var(--ink); color: #fff; }
+    .btn-ink:hover { background: var(--ink-3); }
+    .btn-danger { background: var(--red-lt); color: var(--red); border: 1px solid rgba(155,44,44,0.2); }
+    .btn-danger:hover { background: var(--red); color: #fff; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── MAIN ── */
+    .main { padding: 36px 40px; overflow-y: auto; }
+
+    /* ── PAGE ENTER ANIMATION ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.4s ease both; }
+    .fade-up:nth-child(1) { animation-delay: 0.05s; }
+    .fade-up:nth-child(2) { animation-delay: 0.12s; }
+    .fade-up:nth-child(3) { animation-delay: 0.19s; }
+    .fade-up:nth-child(4) { animation-delay: 0.26s; }
+
+    /* ── PROFILE CARD (hero) ── */
+    .profile-hero {
+      background: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      overflow: hidden;
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .profile-hero-left {
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .profile-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 10% 80%, rgba(46,107,79,0.07) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .big-avatar {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 34px; font-weight: 900;
+      color: #fff;
+      border: 3px solid rgba(201,168,76,0.35);
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .big-avatar:hover { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(201,168,76,0.15); }
+    .avatar-edit-hint {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 26px; height: 26px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      border: 2px solid var(--ink);
+    }
+
+    .profile-text { flex: 1; }
+    .profile-greeting { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .profile-name { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 8px; }
+    .profile-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .profile-tag { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 4px 12px; font-size: 12px; color: rgba(255,255,255,0.6); }
+    .profile-tag.gold { background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.3); color: var(--gold-lt); }
+
+    .profile-hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 36px 40px;
+      border-left: 1px solid rgba(255,255,255,0.06);
+      gap: 20px;
+    }
+    .completeness-wrap { text-align: right; }
+    .completeness-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 8px; }
+    .completeness-pct { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 900; color: var(--gold-lt); line-height: 1; }
+    .completeness-bar-wrap { width: 120px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-top: 8px; }
+    .completeness-bar { height: 100%; background: linear-gradient(90deg, var(--gold-dk), var(--gold)); border-radius: 2px; transition: width 0.8s ease; }
+
+    /* ── SECTION CARDS ── */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .section-card-header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+    }
+    .section-card-header-left { display: flex; align-items: center; gap: 12px; }
+    .section-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .section-icon.ink { background: var(--ink); }
+    .section-icon.gold { background: linear-gradient(135deg, var(--gold-dk), var(--gold)); }
+    .section-icon.green { background: var(--green); }
+
+    .section-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .section-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+    .section-card-body { padding: 28px; }
+
+    /* ── FORM ELEMENTS ── */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-grid.single { grid-template-columns: 1fr; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+    .form-label span { color: var(--gold-dk); }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+      background: #fff;
+    }
+    .form-input:disabled, .form-select:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .form-textarea { min-height: 90px; resize: vertical; }
+
+    /* ── INVESTMENT PREFERENCES ── */
+    .sectors-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sector-chip {
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: all 0.18s;
+      background: var(--surface);
+      color: var(--text-2);
+      user-select: none;
+    }
+    .sector-chip:hover { border-color: var(--gold); color: var(--gold-dk); }
+    .sector-chip.selected { background: var(--ink); color: var(--gold-lt); border-color: var(--ink); }
+
+    .range-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+    .range-sep { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-3); text-align: center; }
+
+    .stage-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stage-pill {
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: all 0.18s;
+      background: var(--surface);
+      color: var(--text-2);
+      user-select: none;
+    }
+    .stage-pill:hover { border-color: var(--gold); }
+    .stage-pill.selected { background: linear-gradient(135deg, var(--gold-dk), var(--gold)); color: var(--ink); border-color: transparent; }
+
+    /* ── SAVE FOOTER ── */
+    .save-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .save-hint { font-size: 12px; color: var(--text-3); }
+
+    /* ── STATUS INDICATOR ── */
+    .field-status {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--green);
+      margin-top: 4px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .field-status.show { opacity: 1; }
+
+    /* ── SKELETON ── */
+    @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+    .skeleton { background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%); background-size: 800px 100%; animation: shimmer 1.4s infinite; border-radius: 6px; }
+
+    /* ── TOAST ── */
+    .toast { position: fixed; bottom: 28px; right: 28px; background: var(--ink); color: #fff; padding: 14px 20px; border-radius: 12px; font-size: 14px; font-weight: 500; z-index: 9999; transform: translateY(100px); opacity: 0; transition: all 0.3s ease; box-shadow: var(--shadow-lg); border-left: 4px solid var(--gold); min-width: 220px; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { border-left-color: var(--green); }
+    .toast.error { border-left-color: var(--red); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .main { padding: 24px 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .profile-hero { grid-template-columns: 1fr; }
+      .profile-hero-right { border-left: none; border-top: 1px solid rgba(255,255,255,0.06); }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-wordmark">Startup India</div>
+      <div class="logo-sub">Investor Portal</div>
+    </div>
+    <nav class="nav-group">
+      <div class="nav-label">Navigation</div>
+      <a class="nav-item" href="/investor-dashboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </a>
+      <div class="nav-item active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        My Profile
+      </div>
+      <div class="nav-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Messages
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-pill">
+        <div class="user-avatar-sm" id="sidebarAvatar">IV</div>
+        <div>
+          <div class="user-info-name" id="sidebarName">Investor</div>
+          <div class="user-info-role">Investor Account</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── TOPBAR ── -->
+  <header class="topbar">
+    <div class="topbar-title">My Profile</div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" onclick="confirmLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- HERO -->
+    <div class="profile-hero fade-up">
+      <div class="profile-hero-left">
+        <div class="big-avatar" id="bigAvatar">
+          <span id="avatarInitials">IV</span>
+          <div class="avatar-edit-hint">✏️</div>
+        </div>
+        <div class="profile-text">
+          <div class="profile-greeting">Investor Profile</div>
+          <div class="profile-name" id="heroName">Loading…</div>
+          <div class="profile-meta" id="heroMeta"></div>
+        </div>
+      </div>
+      <div class="profile-hero-right">
+        <div class="completeness-wrap">
+          <div class="completeness-label">Profile Complete</div>
+          <div class="completeness-pct" id="completePct">—%</div>
+          <div class="completeness-bar-wrap">
+            <div class="completeness-bar" id="completeBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT INFO -->
+    <div class="section-card fade-up">
+      <div class="section-card-header">
+        <div class="section-card-header-left">
+          <div class="section-icon ink">👤</div>
+          <div>
+            <div class="section-title">Account Information</div>
+            <div class="section-sub">Your basic account details</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="editAccBtn" onclick="toggleAccountEdit()">Edit</button>
+      </div>
+      <div class="section-card-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Full Name <span>*</span></label>
+            <input class="form-input" id="fieldName" type="text" placeholder="Your full name" disabled />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input class="form-input" id="fieldUsername" type="text" placeholder="@username" disabled />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" id="fieldEmail" type="email" placeholder="you@example.com" disabled />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input class="form-input" id="fieldPhone" type="tel" placeholder="+91 XXXXX XXXXX" disabled />
+          </div>
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <input class="form-input" id="fieldCity" type="text" placeholder="e.g. Mumbai" disabled />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company / Firm</label>
+            <input class="form-input" id="fieldCompany" type="text" placeholder="e.g. Nexus Ventures" disabled />
+          </div>
+        </div>
+      </div>
+      <div class="save-footer" id="accFooter" style="display:none;">
+        <div class="save-hint">Changes will update your account immediately.</div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-ghost" onclick="cancelAccountEdit()">Cancel</button>
+          <button class="btn btn-gold" onclick="saveAccount()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVESTMENT PREFERENCES -->
+    <div class="section-card fade-up">
+      <div class="section-card-header">
+        <div class="section-card-header-left">
+          <div class="section-icon gold">💼</div>
+          <div>
+            <div class="section-title">Investment Preferences</div>
+            <div class="section-sub">Help us match you to the right startups</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="editPrefBtn" onclick="togglePrefEdit()">Edit</button>
+      </div>
+      <div class="section-card-body">
+
+        <!-- Preferred Stage -->
+        <div class="form-group" style="margin-bottom:24px;">
+          <label class="form-label">Preferred Stage <span>*</span></label>
+          <div class="stage-pills" id="stagePills">
+            <div class="stage-pill" data-val="Idea"    onclick="selectStage(this)">💡 Idea</div>
+            <div class="stage-pill" data-val="MVP"     onclick="selectStage(this)">🛠 MVP</div>
+            <div class="stage-pill" data-val="Revenue" onclick="selectStage(this)">📈 Revenue</div>
+            <div class="stage-pill" data-val="Scaling" onclick="selectStage(this)">🚀 Scaling</div>
+          </div>
+        </div>
+
+        <!-- Sectors -->
+        <div class="form-group" style="margin-bottom:24px;">
+          <label class="form-label" style="margin-bottom:10px;">Interested Sectors <span>*</span></label>
+          <div class="sectors-grid" id="sectorChips">
+            <div class="sector-chip" data-val="FinTech"    onclick="toggleSector(this)">💳 FinTech</div>
+            <div class="sector-chip" data-val="HealthTech" onclick="toggleSector(this)">🏥 HealthTech</div>
+            <div class="sector-chip" data-val="EdTech"     onclick="toggleSector(this)">📚 EdTech</div>
+            <div class="sector-chip" data-val="AgriTech"   onclick="toggleSector(this)">🌾 AgriTech</div>
+            <div class="sector-chip" data-val="CleanTech"  onclick="toggleSector(this)">♻️ CleanTech</div>
+            <div class="sector-chip" data-val="SaaS / B2B" onclick="toggleSector(this)">☁️ SaaS / B2B</div>
+            <div class="sector-chip" data-val="E-Commerce" onclick="toggleSector(this)">🛒 E-Commerce</div>
+            <div class="sector-chip" data-val="AI / ML"    onclick="toggleSector(this)">🤖 AI / ML</div>
+            <div class="sector-chip" data-val="DeepTech"   onclick="toggleSector(this)">🔬 DeepTech</div>
+            <div class="sector-chip" data-val="Logistics"  onclick="toggleSector(this)">🚚 Logistics</div>
+            <div class="sector-chip" data-val="Gaming"     onclick="toggleSector(this)">🎮 Gaming</div>
+          </div>
+        </div>
+
+        <!-- Investment Range -->
+        <div class="form-group">
+          <label class="form-label">Investment Range (₹)</label>
+          <div class="range-row">
+            <div class="form-group" style="margin:0;">
+              <input class="form-input" id="fieldMinInv" type="number" placeholder="Min (e.g. 500000)" disabled />
+            </div>
+            <div class="range-sep">—</div>
+            <div class="form-group" style="margin:0;">
+              <input class="form-input" id="fieldMaxInv" type="number" placeholder="Max (e.g. 5000000)" disabled />
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="save-footer" id="prefFooter" style="display:none;">
+        <div class="save-hint">Your match results update automatically after saving.</div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-ghost" onclick="cancelPrefEdit()">Cancel</button>
+          <button class="btn btn-gold" onclick="savePreferences()">Save Preferences</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DANGER ZONE -->
+    <div class="section-card fade-up">
+      <div class="section-card-header">
+        <div class="section-card-header-left">
+          <div class="section-icon" style="background:var(--red-lt);">⚠️</div>
+          <div>
+            <div class="section-title">Account Actions</div>
+            <div class="section-sub">Sign out or manage your session</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-card-body" style="display:flex; gap:12px; align-items:center;">
+        <button class="btn btn-ghost" onclick="confirmLogout()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign Out
+        </button>
+        <span style="font-size:12px; color:var(--text-3);">You will be redirected to the login page.</span>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════
+   STATE
+═══════════════════════════════════ */
+let userData = {};
+let prefData = {};
+let accountEditing = false;
+let prefEditing = false;
+
+/* ═══════════════════════════════════
+   INIT
+═══════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', async () => {
+  await Promise.all([loadMe(), loadPreferences()]);
+  updateCompleteness();
+  setPrefInteractivity(false);
+  setAccountInteractivity(false);
+});
+
+async function safeJson(res) {
+  const ct = res.headers.get('content-type') || '';
+  if (!ct.includes('application/json')) {
+    if (res.status === 401) window.location.href = '/login';
+    throw new Error(`Expected JSON, got ${ct}`);
+  }
+  return res.json();
+}
+
+async function loadMe() {
+  try {
+    const res = await fetch('/api/me');
+    if (res.status === 401) { window.location.href = '/login'; return; }
+    const data = await safeJson(res);
+    if (!data.success) return;
+    userData = data.user;
+    populateAccount(userData);
+  } catch(e) { console.error('loadMe:', e); }
+}
+
+async function loadPreferences() {
+  try {
+    const res = await fetch('/api/investor-profile');
+    if (res.status === 401) { window.location.href = '/login'; return; }
+    const data = await safeJson(res);
+    if (!data.success) return;
+    prefData = data.profile || {};
+    populatePreferences(prefData);
+  } catch(e) { console.error('loadPreferences:', e); }
+}
+
+
+function populateAccount(u) {
+  const name = u.name || '';
+  const initials = name.split(' ').filter(Boolean).map(n => n[0]).join('').toUpperCase().slice(0,2) || 'IV';
+
+  document.getElementById('avatarInitials').textContent = initials;
+  document.getElementById('sidebarAvatar').textContent  = initials;
+  document.getElementById('sidebarName').textContent    = name || 'Investor';
+  document.getElementById('heroName').textContent       = name || 'Investor';
+
+  document.getElementById('fieldName').value    = u.name || '';
+  document.getElementById('fieldUsername').value = u.username || '';
+  document.getElementById('fieldEmail').value   = u.email || '';
+  document.getElementById('fieldPhone').value   = u.phone_number || '';
+  document.getElementById('fieldCity').value    = u.city || '';
+  document.getElementById('fieldCompany').value  = u.company_name || '';
+
+  // Hero meta tags
+  const meta = document.getElementById('heroMeta');
+  meta.innerHTML = '';
+  if (u.city)         meta.innerHTML += `<span class="profile-tag">📍 ${u.city}</span>`;
+  if (u.company_name) meta.innerHTML += `<span class="profile-tag">🏢 ${u.company_name}</span>`;
+  if (u.email)        meta.innerHTML += `<span class="profile-tag">✉️ ${u.email}</span>`;
+}
+
+function populatePreferences(p) {
+  if (!p) return;
+
+  // Stage
+  const stage = p.stage || '';
+  document.querySelectorAll('.stage-pill').forEach(pill => {
+    pill.classList.toggle('selected', pill.dataset.val === stage);
+  });
+
+  // Sectors
+  const sectors = p.sectors ? p.sectors.split(',').map(s => s.trim()) : [];
+  document.querySelectorAll('.sector-chip').forEach(chip => {
+    chip.classList.toggle('selected', sectors.includes(chip.dataset.val));
+  });
+
+  // Range
+  document.getElementById('fieldMinInv').value = p.min_investment || '';
+  document.getElementById('fieldMaxInv').value = p.max_investment || '';
+}
+
+function updateCompleteness() {
+  const checks = [
+    userData.name, userData.email, userData.city,
+    userData.company_name, userData.phone_number,
+    prefData && prefData.stage,
+    prefData && prefData.sectors,
+    prefData && prefData.min_investment,
+    prefData && prefData.max_investment
+  ];
+  const filled = checks.filter(Boolean).length;
+  const pct = Math.round((filled / checks.length) * 100);
+  document.getElementById('completePct').textContent = pct + '%';
+  document.getElementById('completeBar').style.width = pct + '%';
+}
+
+/* ═══════════════════════════════════
+   ACCOUNT SECTION
+═══════════════════════════════════ */
+function setAccountInteractivity(enabled) {
+  ['fieldName','fieldPhone','fieldCity','fieldCompany'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = !enabled;
+  });
+  // email/username always readonly
+  document.getElementById('fieldEmail').disabled = true;
+  document.getElementById('fieldUsername').disabled = true;
+}
+
+function toggleAccountEdit() {
+  accountEditing = true;
+  setAccountInteractivity(true);
+  document.getElementById('accFooter').style.display = 'flex';
+  document.getElementById('editAccBtn').style.display = 'none';
+  document.getElementById('fieldName').focus();
+}
+
+function cancelAccountEdit() {
+  accountEditing = false;
+  setAccountInteractivity(false);
+  populateAccount(userData);
+  document.getElementById('accFooter').style.display = 'none';
+  document.getElementById('editAccBtn').style.display = 'inline-flex';
+}
+
+async function saveAccount() {
+  // We hit the register update — for now we use a generic update via what's available
+  // Since the backend doesn't have a direct "update user" API exposed,
+  // we'll call the startup update pattern but for the user.
+  // Best approach: post to a user update endpoint.
+  showToast('Saving account…');
+
+  // Collect
+  const payload = {
+    name:         document.getElementById('fieldName').value.trim(),
+    phone_number: document.getElementById('fieldPhone').value.trim(),
+    city:         document.getElementById('fieldCity').value.trim(),
+    company_name: document.getElementById('fieldCompany').value.trim(),
+  };
+
+  try {
+    // NOTE: You'll need to add a PATCH /api/me endpoint on the backend.
+    // This call is wired up and ready — just add the route.
+    const res = await fetch('/api/me/update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    // Graceful fallback if route doesn't exist yet
+    if (res.status === 404) {
+      showToast('Add POST /api/me/update to your Express server to enable this.', 'error');
+      return;
+    }
+
+    const data = await safeJson(res);
+    if (data.success) {
+      userData = { ...userData, ...payload };
+      populateAccount(userData);
+      updateCompleteness();
+      cancelAccountEdit();
+      showToast('Account updated!', 'success');
+    } else {
+      showToast('Update failed. Try again.', 'error');
+    }
+  } catch(e) {
+    console.error(e);
+    showToast('Server error saving account.', 'error');
+  }
+}
+
+/* ═══════════════════════════════════
+   PREFERENCES SECTION
+═══════════════════════════════════ */
+function setPrefInteractivity(enabled) {
+  document.querySelectorAll('.stage-pill, .sector-chip').forEach(el => {
+    el.style.pointerEvents = enabled ? 'auto' : 'none';
+    el.style.opacity = enabled ? '1' : (el.classList.contains('selected') ? '1' : '0.5');
+  });
+  document.getElementById('fieldMinInv').disabled = !enabled;
+  document.getElementById('fieldMaxInv').disabled = !enabled;
+}
+
+function togglePrefEdit() {
+  prefEditing = true;
+  setPrefInteractivity(true);
+  document.getElementById('prefFooter').style.display = 'flex';
+  document.getElementById('editPrefBtn').style.display = 'none';
+}
+
+function cancelPrefEdit() {
+  prefEditing = false;
+  setPrefInteractivity(false);
+  populatePreferences(prefData);
+  document.getElementById('prefFooter').style.display = 'none';
+  document.getElementById('editPrefBtn').style.display = 'inline-flex';
+}
+
+function selectStage(el) {
+  if (!prefEditing) return;
+  document.querySelectorAll('.stage-pill').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function toggleSector(el) {
+  if (!prefEditing) return;
+  el.classList.toggle('selected');
+}
+
+function getSelectedStage() {
+  const el = document.querySelector('.stage-pill.selected');
+  return el ? el.dataset.val : null;
+}
+
+function getSelectedSectors() {
+  return [...document.querySelectorAll('.sector-chip.selected')].map(c => c.dataset.val);
+}
+
+async function savePreferences() {
+  const stage = getSelectedStage();
+  const sectors = getSelectedSectors();
+  const min = document.getElementById('fieldMinInv').value;
+  const max = document.getElementById('fieldMaxInv').value;
+
+  if (!stage) { showToast('Please select a preferred stage.', 'error'); return; }
+  if (!sectors.length) { showToast('Please select at least one sector.', 'error'); return; }
+
+  showToast('Saving preferences…');
+
+  try {
+    const res = await fetch('/api/investor-profile', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stage, sectors, min_investment: min, max_investment: max })
+    });
+    const data = await safeJson(res);
+    if (data.success) {
+      prefData = { stage, sectors: sectors.join(','), min_investment: min, max_investment: max };
+      updateCompleteness();
+      cancelPrefEdit();
+
+      // Reflect in hero
+      const meta = document.getElementById('heroMeta');
+      // Remove old pref tags and re-add
+      [...meta.querySelectorAll('.gold')].forEach(t => t.remove());
+      if (stage) meta.innerHTML += `<span class="profile-tag gold">Stage: ${stage}</span>`;
+      sectors.forEach(s => meta.innerHTML += `<span class="profile-tag gold">${s}</span>`);
+
+      showToast('Preferences saved! Match results updated.', 'success');
+    } else {
+      showToast('Failed to save preferences.', 'error');
+    }
+  } catch(e) {
+    console.error(e);
+    showToast('Server error.', 'error');
+  }
+}
+
+
+async function confirmLogout() {
+  if (!confirm('Sign out of your account?')) return;
+  try {
+    await fetch('/logout', { method: 'POST' });
+  } catch(e) {}
+  window.location.href = '/login';
+}
+
+/* ═══════════════════════════════════
+   TOAST
+═══════════════════════════════════ */
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>

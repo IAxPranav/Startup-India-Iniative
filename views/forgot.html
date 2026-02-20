@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password - Startup India Portal</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Startup India Initiative</h1>
+        <p>Password Recovery</p>
+    </div>
+
+    <div class="login-card">
+
+        <h2>Forgot Password</h2>
+
+        <p class="info-text">
+            Enter your registered email address. 
+            We will send a password reset link.
+        </p>
+
+        <form id="sendlink_form" onsubmit="showMessage(event)">
+
+            <label>Email Address</label>
+            <input  id="email" type="email"
+                   placeholder="Enter registered email"
+                   required>
+
+
+            <button type="submit">Send Reset Link</button>
+
+        </form>
+
+        <p id="successMsg" class="success"></p>
+
+        <p class="signup">
+            Remember password?
+            <a href="login.html">Back to Login</a>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+let sendlink_form = document.getElementById('sendlink_form');
+sendlink_form.addEventListener("submit", async (e) => {
+    event.preventDefault();
+    // window.location.href = "./reset_password.html";
+})
+function showMessage(event){
+}
+let form = document.getElementById("forgot-form");
+
+sendlink_form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value;
+
+  const res = await fetch("/forgot-password", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ email })
+  });
+
+  const result = await res.json();
+  alert(result.message);
+});
+
+</script>
+</body>
+</html>
